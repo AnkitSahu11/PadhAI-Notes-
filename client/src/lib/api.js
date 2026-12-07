@@ -17,7 +17,7 @@ let refreshPromise = null;
 
 async function refreshSession() {
   if (!refreshPromise) {
-    refreshPromise = fetch('/api/auth/refresh', {
+    refreshPromise = fetch(apiUrl('/api/auth/refresh'), {
       method: 'POST',
       credentials: 'include',
     })
@@ -75,7 +75,7 @@ export async function apiRequest(path, options = {}, { retryOnAuthError = true }
 function sendXhrUpload(path, formData, onProgress) {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open('POST', path, true);
+   xhr.open('POST', apiUrl(path), true);
     xhr.withCredentials = true;
 
     xhr.upload.onprogress = (event) => {
