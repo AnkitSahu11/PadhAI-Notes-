@@ -52,15 +52,15 @@ async function issueSessionTokens(userId, familyId = crypto.randomUUID()) {
 }
 
 export function getCookieOptions(maxAge, path = '/') {
-  const isProd = env.NODE_ENV === 'production';
   return {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: isProd,
+    sameSite: 'none',
+    secure: true,
     maxAge,
     path,
   };
 }
+
 
 export async function signupUser({ name, email, password }) {
   const existing = await User.findOne({ email });
