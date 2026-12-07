@@ -1,3 +1,8 @@
+const API_BASE_URL = import.meta.env.VITE_API_URL || '';
+
+function apiUrl(path) {
+  return `${API_BASE_URL}${path}`;
+}
 export class ApiError extends Error {
   constructor(message, status, code = 'API_ERROR', details = null) {
     super(message);
@@ -32,7 +37,7 @@ export async function apiRequest(path, options = {}, { retryOnAuthError = true }
     ...options.headers,
   };
 
-  const response = await fetch(path, {
+ const response = await fetch(apiUrl(path), {
     ...options,
     headers,
     credentials: 'include',
@@ -132,7 +137,7 @@ export async function streamSseRequest(
   { onUserMessage, onToken, onDone, onError, signal } = {},
   { retryOnAuthError = true } = {}
 ) {
-  const response = await fetch(path, {
+ const response = await fetch(apiUrl(path), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     credentials: 'include',
